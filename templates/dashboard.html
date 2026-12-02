@@ -1,0 +1,3288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Twin Campus Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     TOP NAVBAR
+========================================================= -->
+
+<nav class="top-navbar">
+
+    <div class="brand">
+
+        <div class="brand-logo">
+            DT
+        </div>
+
+        <div>
+
+            <h3>Digital Twin Campus</h3>
+
+            <span>Smart Campus Monitoring System</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="nav-user">
+
+        <span>👤 Admin</span>
+
+        <a href="{{ url_for('logout') }}"
+           class="logout-btn">
+
+            Logout
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================================================
+     MAIN LAYOUT
+========================================================= -->
+
+<div class="main-layout">
+
+
+<!-- =========================================================
+     SIDEBAR
+========================================================= -->
+
+<aside class="sidebar">
+
+    <div class="side-title">
+        CAMPUS CONTROL
+    </div>
+
+
+    <a href="#overview" class="side-link active">
+        <span>📊</span>
+        Dashboard
+    </a>
+
+
+    <a href="#campusMap" class="side-link">
+        <span>🏫</span>
+        Campus Map
+    </a>
+
+
+    <a href="#aiAssistant" class="side-link">
+        <span>🤖</span>
+        AI Campus Assistant
+    </a>
+
+
+    <a href="#resourceStatus" class="side-link">
+        <span>📡</span>
+        Resources
+    </a>
+
+
+    <a href="#analytics" class="side-link">
+        <span>📈</span>
+        Analytics
+    </a>
+
+
+    <a href="#patterns" class="side-link">
+        <span>📊</span>
+        Usage Patterns
+    </a>
+
+
+    <a href="#prediction" class="side-link">
+        <span>🤖</span>
+        ML Prediction
+    </a>
+
+
+    <a href="#anomaly" class="side-link">
+        <span>🔍</span>
+        Anomaly Detection
+    </a>
+
+
+    <a href="#alerts" class="side-link">
+        <span>⚠️</span>
+        Alerts
+    </a>
+
+
+    <a href="#recommendations" class="side-link">
+        <span>💡</span>
+        Recommendations
+    </a>
+
+
+    <a href="#decision" class="side-link">
+        <span>🎯</span>
+        Decision Support
+    </a>
+
+
+    <div class="sidebar-bottom">
+
+        <div class="system-status">
+
+            <span class="status-dot"></span>
+
+            System Online
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+
+<!-- =========================================================
+     MAIN CONTENT
+========================================================= -->
+
+<main class="content">
+
+
+<!-- =========================================================
+     OVERVIEW
+========================================================= -->
+
+<section id="overview">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>Campus Overview</h1>
+
+            <p>
+                Real-time digital representation of campus resources
+            </p>
+
+        </div>
+
+
+        <div class="live-status" id="liveStatus">
+
+            <span class="live-dot"></span>
+
+            LIVE MONITORING
+
+        </div>
+
+    </div>
+
+
+
+    <!-- KPI CARDS -->
+
+    <div class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+                👥
+            </div>
+
+            <div>
+
+                <p>Occupancy</p>
+
+                <h2 id="occupancyValue">--</h2>
+
+                <span>Students / Staff</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon orange">
+                ⚡
+            </div>
+
+            <div>
+
+                <p>Electricity</p>
+
+                <h2 id="electricityValue">--</h2>
+
+                <span>kWh Consumption</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon cyan">
+                💧
+            </div>
+
+            <div>
+
+                <p>Water Usage</p>
+
+                <h2 id="waterValue">--</h2>
+
+                <span>Litres</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon green">
+                🚗
+            </div>
+
+            <div>
+
+                <p>Parking</p>
+
+                <h2 id="parkingValue">--</h2>
+
+                <span>Occupied Slots</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon purple">
+                📶
+            </div>
+
+            <div>
+
+                <p>Wi-Fi Usage</p>
+
+                <h2 id="wifiValue">--</h2>
+
+                <span>Active Connections</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon red">
+                🍴
+            </div>
+
+            <div>
+
+                <p>Cafeteria</p>
+
+                <h2 id="cafeteriaValue">--</h2>
+
+                <span>Usage</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon yellow">
+                🌡️
+            </div>
+
+            <div>
+
+                <p>Temperature</p>
+
+                <h2 id="temperatureValue">--</h2>
+
+                <span>Environmental</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon gray">
+                🌫️
+            </div>
+
+            <div>
+
+                <p>Air Quality</p>
+
+                <h2 id="airQualityValue">--</h2>
+
+                <span>AQ Index</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     DIGITAL TWIN CAMPUS MAP
+========================================================= -->
+
+<section class="dashboard-section" id="campusMap">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>
+                🗺️ Digital Twin Campus Map
+            </h2>
+
+            <p>
+                Interactive virtual campus with live facility status
+            </p>
+
+        </div>
+
+
+        <div class="map-legend">
+
+            <span>
+                <i class="legend normal"></i>
+                Normal
+            </span>
+
+            <span>
+                <i class="legend warning"></i>
+                Warning
+            </span>
+
+            <span>
+                <i class="legend danger"></i>
+                High
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="digital-map-wrapper">
+
+        <div class="map-toolbar">
+
+            <div class="map-title">
+
+                <span class="map-live-dot"></span>
+
+                CAMPUS LIVE MAP
+
+            </div>
+
+
+            <div class="map-controls">
+
+                <button
+                    type="button"
+                    onclick="zoomCampusMap(1.15)"
+                    title="Zoom In">
+                    +
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="zoomCampusMap(0.85)"
+                    title="Zoom Out">
+                    −
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="resetCampusMap()"
+                    title="Reset Map">
+                    ⟳
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="campus-map-viewport"
+             id="campusMapViewport">
+
+            <div class="campus-map"
+                 id="campusMapCanvas">
+
+
+                <div class="map-background"></div>
+
+
+                <div class="map-park park-one">
+                    <span>🌳 Green Zone</span>
+                </div>
+
+
+                <div class="map-park park-two">
+                    <span>🌳 Garden</span>
+                </div>
+
+
+                <div class="map-park park-three">
+                    <span>🌲 Eco Zone</span>
+                </div>
+
+
+                <div class="sports-ground">
+
+                    <div class="sports-field">
+
+                        <span>🏟️</span>
+
+                        <strong>SPORTS COMPLEX</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="campus-road road-main-horizontal"></div>
+                <div class="campus-road road-main-vertical"></div>
+                <div class="campus-road road-top"></div>
+                <div class="campus-road road-bottom"></div>
+                <div class="campus-road road-left"></div>
+                <div class="campus-road road-right"></div>
+
+
+                <div class="road-label road-label-one">
+                    Main Campus Road
+                </div>
+
+
+                <div class="road-label road-label-two">
+                    Academic Road
+                </div>
+
+
+                <button
+                    type="button"
+                    class="map-building building-main status-normal"
+                    onclick="showBuilding('Main Block')">
+
+                    <span class="map-building-icon">
+                        🏫
+                    </span>
+
+                    <span class="map-building-name">
+                        Main Block
+                    </span>
+
+                    <small>
+                        Occupancy 72%
+                    </small>
+
+                    <span class="map-status">
+                        NORMAL
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="map-building building-library status-normal"
+                    onclick="showBuilding('Library')">
+
+                    <span class="map-building-icon">
+                        📚
+                    </span>
+
+                    <span class="map-building-name">
+                        Library
+                    </span>
+
+                    <small>
+                        Occupancy 58%
+                    </small>
+
+                    <span class="map-status">
+                        NORMAL
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="map-building building-admin status-normal"
+                    onclick="showBuilding('Admin Block')">
+
+                    <span class="map-building-icon">
+                        🏢
+                    </span>
+
+                    <span class="map-building-name">
+                        Admin Block
+                    </span>
+
+                    <small>
+                        Occupancy 46%
+                    </small>
+
+                    <span class="map-status">
+                        NORMAL
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="map-building building-labs status-warning"
+                    onclick="showBuilding('Labs')">
+
+                    <span class="map-building-icon">
+                        🧪
+                    </span>
+
+                    <span class="map-building-name">
+                        Research Labs
+                    </span>
+
+                    <small>
+                        Occupancy 76%
+                    </small>
+
+                    <span class="map-status">
+                        WARNING
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="map-building building-computer status-warning"
+                    onclick="showBuilding('Computer Lab')">
+
+                    <span class="map-building-icon">
+                        💻
+                    </span>
+
+                    <span class="map-building-name">
+                        Computer Lab
+                    </span>
+
+                    <small>
+                        Occupancy 82%
+                    </small>
+
+                    <span class="map-status">
+                        WARNING
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="map-building building-hostel status-normal"
+                    onclick="showBuilding('Hostel')">
+
+                    <span class="map-building-icon">
+                        🏠
+                    </span>
+
+                    <span class="map-building-name">
+                        Student Hostel
+                    </span>
+
+                    <small>
+                        Occupancy 68%
+                    </small>
+
+                    <span class="map-status">
+                        NORMAL
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="map-building building-cafeteria status-normal"
+                    onclick="showBuilding('Cafeteria')">
+
+                    <span class="map-building-icon">
+                        🍴
+                    </span>
+
+                    <span class="map-building-name">
+                        Cafeteria
+                    </span>
+
+                    <small>
+                        Occupancy 64%
+                    </small>
+
+                    <span class="map-status">
+                        NORMAL
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="map-building building-parking status-danger"
+                    onclick="showBuilding('Parking')">
+
+                    <span class="map-building-icon">
+                        🚗
+                    </span>
+
+                    <span class="map-building-name">
+                        Parking Area
+                    </span>
+
+                    <small>
+                        Occupancy 92%
+                    </small>
+
+                    <span class="map-status">
+                        HIGH
+                    </span>
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="map-building building-green status-normal"
+                    onclick="showBuilding('Green Area')">
+
+                    <span class="map-building-icon">
+                        🌳
+                    </span>
+
+                    <span class="map-building-name">
+                        Green Area
+                    </span>
+
+                    <small>
+                        Environment Good
+                    </small>
+
+                    <span class="map-status">
+                        NORMAL
+                    </span>
+
+                </button>
+
+
+                <div class="campus-entrance">
+
+                    <span>🚪</span>
+
+                    <strong>
+                        MAIN GATE
+                    </strong>
+
+                </div>
+
+
+                <div class="north-indicator">
+
+                    <span>N</span>
+
+                    <div>↑</div>
+
+                </div>
+
+
+                <div class="map-scale">
+
+                    <span></span>
+
+                    <label>
+                        100 m
+                    </label>
+
+                </div>
+
+
+                <div class="map-location-marker">
+
+                    <div class="pulse"></div>
+
+                    <span>●</span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <div class="map-footer">
+
+            <span>
+                🛰️ Digital Twin Simulation
+            </span>
+
+            <span>
+                🟢 Campus System Online
+            </span>
+
+            <span>
+                Click any building for details
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     BUILDING DETAILS
+========================================================= -->
+
+<section class="dashboard-section">
+
+    <div class="building-details"
+         id="buildingDetails">
+
+        <div class="details-placeholder">
+
+            <div class="details-icon">
+                🏫
+            </div>
+
+            <h3>
+                Select a Campus Location
+            </h3>
+
+            <p>
+                Click any building on the Digital Twin map
+                to view its live information and AI insights.
+            </p>
+
+            <div class="details-hint">
+                👆 Select a building from the map above
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     AI CAMPUS ASSISTANT
+     POSITION: JUST ABOVE RESOURCE STATUS
+========================================================= -->
+
+<section class="dashboard-section" id="aiAssistant">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>
+                🤖 AI Campus Assistant
+            </h2>
+
+            <p>
+                Ask questions about your Digital Twin Campus data
+            </p>
+
+        </div>
+
+
+        <div class="ai-live-status">
+
+            <span class="ai-status-dot"></span>
+
+            DIGITAL TWIN CONNECTED
+
+        </div>
+
+    </div>
+
+
+    <div class="ai-assistant-card">
+
+
+        <!-- =================================================
+             LEFT : AI CHAT
+        ================================================== -->
+
+        <div class="ai-chat-area">
+
+
+            <div class="ai-chat-header">
+
+                <div class="ai-avatar">
+                    🤖
+                </div>
+
+                <div>
+
+                    <h3>
+                        Campus AI Assistant
+                    </h3>
+
+                    <p>
+                        I understand your Digital Twin data
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- CHAT -->
+
+            <div class="ai-chat-messages"
+                 id="aiChatMessages">
+
+                <div class="ai-message ai-message-bot">
+
+                    <div class="ai-message-avatar">
+                        🤖
+                    </div>
+
+                    <div class="ai-message-content">
+
+                        <strong>
+                            Campus AI
+                        </strong>
+
+                        <p>
+                            Hello !! 👋 I can analyze your simulated
+                            campus data and help you make better
+                            decisions.
+                        </p>
+
+                        <p>
+                            Ask me about occupancy, buildings,
+                            parking, electricity, water, Wi-Fi
+                            or campus facilities.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUGGESTED QUESTIONS -->
+
+            <div class="ai-suggestions">
+
+                <span>
+                    Suggested Questions
+                </span>
+
+
+                <button
+                    type="button"
+                    onclick="askCampusAI('Which building will be most crowded at 1 PM?')">
+
+                    🏫 Most crowded building at 1 PM?
+
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="askCampusAI('Where should I conduct a class for 100 students?')">
+
+                    👨‍🏫 Where should I conduct a class for 100 students?
+
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="askCampusAI('Which area has the highest electricity consumption?')">
+
+                    ⚡ Highest electricity consumption?
+
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="askCampusAI('Will parking be full in the next 30 minutes?')">
+
+                    🚗 Will parking be full soon?
+
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="askCampusAI('Which facility needs immediate attention?')">
+
+                    ⚠️ Which facility needs attention?
+
+                </button>
+
+            </div>
+
+
+            <!-- INPUT -->
+
+            <div class="ai-input-area">
+
+                <input
+                    type="text"
+                    id="aiQuestionInput"
+                    placeholder="Ask about your campus..."
+                    onkeydown="handleAIEnter(event)"
+                >
+
+
+                <button
+                    type="button"
+                    onclick="sendCampusAI()">
+
+                    ➤
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             RIGHT : DIGITAL TWIN CONTEXT
+        ================================================== -->
+
+        <div class="ai-context-panel">
+
+
+            <div class="ai-context-header">
+
+                <div class="ai-context-icon">
+                    🧠
+                </div>
+
+                <div>
+
+                    <h3>
+                        Digital Twin Context
+                    </h3>
+
+                    <p>
+                        Live simulated campus data
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="ai-context-grid">
+
+
+                <div class="ai-context-item">
+
+                    <span>👥</span>
+
+                    <div>
+
+                        <small>
+                            Occupancy
+                        </small>
+
+                        <strong id="aiOccupancy">
+                            548
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ai-context-item">
+
+                    <span>⚡</span>
+
+                    <div>
+
+                        <small>
+                            Electricity
+                        </small>
+
+                        <strong id="aiElectricity">
+                            456 kWh
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ai-context-item">
+
+                    <span>💧</span>
+
+                    <div>
+
+                        <small>
+                            Water Usage
+                        </small>
+
+                        <strong id="aiWater">
+                            510 L
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ai-context-item">
+
+                    <span>🚗</span>
+
+                    <div>
+
+                        <small>
+                            Parking
+                        </small>
+
+                        <strong id="aiParking">
+                            92%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ai-context-item">
+
+                    <span>📶</span>
+
+                    <div>
+
+                        <small>
+                            Wi-Fi Load
+                        </small>
+
+                        <strong id="aiWifi">
+                            89%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="ai-context-item">
+
+                    <span>🌡️</span>
+
+                    <div>
+
+                        <small>
+                            Temperature
+                        </small>
+
+                        <strong id="aiTemperature">
+                            28°C
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- AI STATUS -->
+
+            <div class="ai-analysis-status">
+
+                <div class="analysis-status-top">
+
+                    <span>
+                        🟢 AI ANALYSIS STATUS
+                    </span>
+
+                    <strong>
+                        ACTIVE
+                    </strong>
+
+                </div>
+
+                <p>
+                    AI is analyzing current campus conditions,
+                    historical patterns and ML predictions.
+                </p>
+
+            </div>
+
+
+            <!-- CURRENT INSIGHT -->
+
+            <div class="ai-current-insight">
+
+                <span>
+                    💡 CURRENT INSIGHT
+                </span>
+
+                <strong id="aiCurrentInsight">
+                    Library occupancy is approaching high capacity.
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     RESOURCE STATUS
+========================================================= -->
+
+<section class="dashboard-section"
+         id="resourceStatus">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>
+                📡 Campus Resource Status
+            </h2>
+
+            <p>
+                Current operating condition of campus resources
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="resource-grid">
+
+
+        <div class="resource-card">
+
+            <div class="resource-card-top">
+
+                <div class="resource-icon">
+                    👥
+                </div>
+
+                <span id="occupancyStatus"
+                      class="status-badge normal">
+                    --
+                </span>
+
+            </div>
+
+            <h3>
+                Occupancy Status
+            </h3>
+
+            <div class="resource-value"
+                 id="resourceOccupancy">
+                --
+            </div>
+
+        </div>
+
+
+        <div class="resource-card">
+
+            <div class="resource-card-top">
+
+                <div class="resource-icon">
+                    ⚡
+                </div>
+
+                <span id="electricityStatus"
+                      class="status-badge normal">
+                    --
+                </span>
+
+            </div>
+
+            <h3>
+                Electricity Status
+            </h3>
+
+            <div class="resource-value"
+                 id="resourceElectricity">
+                --
+            </div>
+
+        </div>
+
+
+        <div class="resource-card">
+
+            <div class="resource-card-top">
+
+                <div class="resource-icon">
+                    💧
+                </div>
+
+                <span id="waterStatus"
+                      class="status-badge normal">
+                    --
+                </span>
+
+            </div>
+
+            <h3>
+                Water Status
+            </h3>
+
+            <div class="resource-value"
+                 id="resourceWater">
+                --
+            </div>
+
+        </div>
+
+
+        <div class="resource-card">
+
+            <div class="resource-card-top">
+
+                <div class="resource-icon">
+                    🚗
+                </div>
+
+                <span id="parkingStatus"
+                      class="status-badge normal">
+                    --
+                </span>
+
+            </div>
+
+            <h3>
+                Parking Status
+            </h3>
+
+            <div class="resource-value"
+                 id="resourceParking">
+                --
+            </div>
+
+        </div>
+
+
+        <div class="resource-card">
+
+            <div class="resource-card-top">
+
+                <div class="resource-icon">
+                    📶
+                </div>
+
+                <span id="wifiStatus"
+                      class="status-badge normal">
+                    --
+                </span>
+
+            </div>
+
+            <h3>
+                Wi-Fi Status
+            </h3>
+
+            <div class="resource-value"
+                 id="resourceWifi">
+                --
+            </div>
+
+        </div>
+
+
+        <div class="resource-card">
+
+            <div class="resource-card-top">
+
+                <div class="resource-icon">
+                    🍴
+                </div>
+
+                <span id="cafeteriaStatus"
+                      class="status-badge normal">
+                    --
+                </span>
+
+            </div>
+
+            <h3>
+                Cafeteria Status
+            </h3>
+
+            <div class="resource-value"
+                 id="resourceCafeteria">
+                --
+            </div>
+
+        </div>
+
+
+        <div class="resource-card">
+
+            <div class="resource-card-top">
+
+                <div class="resource-icon">
+                    🌳
+                </div>
+
+                <span id="environmentStatus"
+                      class="status-badge normal">
+                    --
+                </span>
+
+            </div>
+
+            <h3>
+                Environment
+            </h3>
+
+            <div class="resource-value"
+                 id="resourceEnvironment">
+                --
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     ANALYTICS
+========================================================= -->
+
+<section class="dashboard-section"
+         id="analytics">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>
+                📈 Campus Analytics
+            </h2>
+
+            <p>
+                Resource consumption and occupancy trends
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="charts-grid">
+
+        <div class="chart-card">
+
+            <h3>
+                Electricity Consumption
+            </h3>
+
+            <canvas id="electricityChart"></canvas>
+
+        </div>
+
+
+        <div class="chart-card">
+
+            <h3>
+                Campus Occupancy
+            </h3>
+
+            <canvas id="occupancyChart"></canvas>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     USAGE PATTERNS
+========================================================= -->
+
+<section class="dashboard-section"
+         id="patterns">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>
+                📊 Usage Pattern Analysis
+            </h2>
+
+            <p>
+                Historical campus usage patterns and peak periods
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="pattern-grid">
+
+
+        <!-- CAMPUS OCCUPANCY -->
+
+        <div class="parking-prediction-card occupancy-intelligence-card">
+
+            <div class="parking-prediction-top">
+
+                <div class="parking-heading">
+
+                    <div class="parking-icon">
+                        👥
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Campus Occupancy
+                        </h3>
+
+                        <p class="occupancy-subtitle">
+                            Monitor simulated campus footfall
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="parking-a-title">
+                LIVE OCCUPANCY
+            </div>
+
+
+            <div class="occupancy-current">
+
+                <div>
+
+                    <span>
+                        Current Students / Staff
+                    </span>
+
+                    <strong>
+                        548 Users
+                    </strong>
+
+                </div>
+
+
+                <div class="occupancy-percent">
+                    68%
+                </div>
+
+            </div>
+
+
+            <div class="occupancy-building-list">
+
+                <div class="occupancy-building-row">
+
+                    <span>
+                        Main Block
+                    </span>
+
+                    <strong>
+                        72%
+                    </strong>
+
+                </div>
+
+
+                <div class="occupancy-building-row">
+
+                    <span>
+                        Library
+                    </span>
+
+                    <strong>
+                        58%
+                    </strong>
+
+                </div>
+
+
+                <div class="occupancy-building-row">
+
+                    <span>
+                        Computer Lab
+                    </span>
+
+                    <strong>
+                        82%
+                    </strong>
+
+                </div>
+
+
+                <div class="occupancy-building-row">
+
+                    <span>
+                        Hostel
+                    </span>
+
+                    <strong>
+                        68%
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="occupancy-peak">
+
+                <span>
+                    Peak Occupancy
+                </span>
+
+                <div>
+
+                    <strong>
+                        810 Users
+                    </strong>
+
+                    <small>
+                        12:00 PM
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <div class="occupancy-ai-box">
+
+                <div class="occupancy-ai-title">
+                    🤖 AI PREDICTS
+                </div>
+
+
+                <div class="occupancy-prediction-row">
+
+                    <span>
+                        Next 30 min
+                    </span>
+
+                    <strong>
+                        690 Users
+                    </strong>
+
+                </div>
+
+
+                <div class="occupancy-prediction-row">
+
+                    <span>
+                        Next Peak
+                    </span>
+
+                    <strong>
+                        12:00 PM - 1:00 PM
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="occupancy-status-row">
+
+                <span>
+                    Campus Load
+                </span>
+
+                <strong>
+                    MODERATE
+                </strong>
+
+            </div>
+
+
+            <div class="occupancy-recommendation">
+
+                <span>
+                    💡 SMART RECOMMENDATION
+                </span>
+
+                <p>
+                    Monitor high-traffic areas and optimize
+                    classroom and laboratory capacity during peak hours.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ENERGY -->
+
+        <div class="parking-prediction-card energy-intelligence-card">
+
+            <div class="parking-prediction-top">
+
+                <div class="parking-heading">
+
+                    <div class="parking-icon">
+                        ⚡
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Energy Intelligence
+                        </h3>
+
+                        <p class="energy-subtitle">
+                            Monitor simulated electricity consumption
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="parking-a-title">
+                TODAY
+            </div>
+
+
+            <div class="energy-consumption-list">
+
+                <div class="energy-row">
+
+                    <span>
+                        Morning
+                    </span>
+
+                    <strong>
+                        142 KWH
+                    </strong>
+
+                </div>
+
+
+                <div class="energy-row">
+
+                    <span>
+                        Afternoon
+                    </span>
+
+                    <strong>
+                        218 KWH
+                    </strong>
+
+                </div>
+
+
+                <div class="energy-row">
+
+                    <span>
+                        Evening
+                    </span>
+
+                    <strong>
+                        96 KWH
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="energy-total">
+
+                <span>
+                    Total
+                </span>
+
+                <strong>
+                    456 KWH
+                </strong>
+
+            </div>
+
+
+            <div class="energy-ai-box">
+
+                <div class="energy-ai-title">
+                    🤖 AI PREDICTS
+                </div>
+
+
+                <div class="energy-prediction-row">
+
+                    <span>
+                        Tomorrow
+                    </span>
+
+                    <strong>
+                        481 KWH
+                    </strong>
+
+                </div>
+
+
+                <div class="energy-prediction-row">
+
+                    <span>
+                        Expected Peak
+                    </span>
+
+                    <strong>
+                        2:00 PM - 4:00 PM
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- WATER -->
+
+        <div class="parking-prediction-card water-intelligence-card">
+
+            <div class="parking-prediction-top">
+
+                <div class="parking-heading">
+
+                    <div class="parking-icon">
+                        💧
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Water Intelligence
+                        </h3>
+
+                        <p class="water-subtitle">
+                            Monitor simulated campus water consumption
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="parking-a-title">
+                TODAY
+            </div>
+
+
+            <div class="water-usage-list">
+
+                <div class="water-row">
+
+                    <span>
+                        Morning
+                    </span>
+
+                    <strong>
+                        118 L
+                    </strong>
+
+                </div>
+
+
+                <div class="water-row">
+
+                    <span>
+                        Afternoon
+                    </span>
+
+                    <strong>
+                        246 L
+                    </strong>
+
+                </div>
+
+
+                <div class="water-row">
+
+                    <span>
+                        Evening
+                    </span>
+
+                    <strong>
+                        146 L
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="water-total">
+
+                <span>
+                    Total Usage
+                </span>
+
+                <strong>
+                    510 L
+                </strong>
+
+            </div>
+
+
+            <div class="water-ai-box">
+
+                <div class="water-ai-title">
+                    🤖 AI PREDICTS
+                </div>
+
+
+                <div class="water-prediction-row">
+
+                    <span>
+                        Next 1 Hour
+                    </span>
+
+                    <strong>
+                        58 L
+                    </strong>
+
+                </div>
+
+
+                <div class="water-prediction-row">
+
+                    <span>
+                        Expected Peak
+                    </span>
+
+                    <strong>
+                        12:00 PM - 1:30 PM
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="water-status-row">
+
+                <span>
+                    Water Demand
+                </span>
+
+                <strong>
+                    MODERATE
+                </strong>
+
+            </div>
+
+
+            <div class="water-recommendation">
+
+                <span>
+                    💡 SMART RECOMMENDATION
+                </span>
+
+                <p>
+                    Monitor peak-hour consumption and
+                    optimize water usage during lunch hours.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PARKING -->
+
+        <div class="parking-prediction-card">
+
+            <div class="parking-prediction-top">
+
+                <div class="parking-heading">
+
+                    <div class="parking-icon">
+                        🚗
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Parking Prediction
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="parking-a-title">
+                PARKING A
+            </div>
+
+
+            <div class="parking-current-row">
+
+                <span class="parking-field-label">
+                    Current
+                </span>
+
+                <strong id="parkingCurrent">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="parking-prediction-values">
+
+                <div class="parking-value-box">
+
+                    <span>
+                        30 min
+                    </span>
+
+                    <strong id="parking30">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="parking-value-box">
+
+                    <span>
+                        60 min
+                    </span>
+
+                    <strong id="parking60">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="parking-status-row">
+
+                <span class="parking-field-label">
+                    Status
+                </span>
+
+                <div class="parking-status">
+
+                    <span
+                        class="parking-red-dot"
+                        id="parkingStatusDot">
+                    </span>
+
+                    <strong id="parkingStatusBadge">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="parking-ai-box">
+
+                <span class="parking-ai-label">
+                    AI RECOMMENDATION
+                </span>
+
+                <strong id="parkingRecommendation">
+                    —
+                </strong>
+
+            </div>
+
+
+            <div class="parking-availability">
+
+                <span>
+                    Expected Availability
+                </span>
+
+                <strong id="parkingBAvailability">
+                    —
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- WIFI -->
+
+        <div class="parking-prediction-card wifi-prediction-card">
+
+            <div class="parking-prediction-top">
+
+                <div class="parking-heading">
+
+                    <div class="parking-icon">
+                        📶
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Wi-Fi Load Prediction
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="wifi-network-list">
+
+
+                <div class="wifi-network-row">
+
+                    <span>
+                        Admin Block
+                    </span>
+
+                    <strong>
+                        73%
+                    </strong>
+
+                </div>
+
+
+                <div class="wifi-network-row">
+
+                    <span>
+                        Library
+                    </span>
+
+                    <div>
+
+                        <strong>
+                            89%
+                        </strong>
+
+                        <span class="wifi-warning-badge">
+                            ⚠ WARNING
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="wifi-network-row">
+
+                    <span>
+                        Lab
+                    </span>
+
+                    <strong>
+                        62%
+                    </strong>
+
+                </div>
+
+
+                <div class="wifi-network-row">
+
+                    <span>
+                        Hostel
+                    </span>
+
+                    <strong>
+                        81%
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="wifi-prediction-divider"></div>
+
+
+            <div class="wifi-ai-predict">
+
+                <div class="wifi-ai-title">
+                    🤖 AI PREDICT
+                </div>
+
+
+                <div class="wifi-building-name"
+                     id="wifiBuildingName">
+                    LIBRARY
+                </div>
+
+
+                <div class="wifi-current">
+
+                    <span>
+                        Current
+                    </span>
+
+                    <strong id="wifiCurrent">
+                        89%
+                    </strong>
+
+                </div>
+
+
+                <div class="wifi-next">
+
+                    <span>
+                        Next 30 min
+                    </span>
+
+                    <strong id="wifi30">
+                        93%
+                    </strong>
+
+                </div>
+
+
+                <div class="wifi-risk-row">
+
+                    <span>
+                        Risk
+                    </span>
+
+                    <strong id="wifiStatusBadge"
+                            class="wifi-risk-high">
+                        HIGH
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LIBRARY -->
+
+        <div class="parking-prediction-card library-capacity-card">
+
+            <div class="parking-prediction-top">
+
+                <div class="parking-heading">
+
+                    <div class="parking-icon">
+                        📚
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Library Capacity
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="library-name">
+                LIBRARY
+            </div>
+
+
+            <div class="library-capacity-list">
+
+                <div class="library-capacity-row">
+
+                    <span>
+                        Seats
+                    </span>
+
+                    <strong>
+                        300
+                    </strong>
+
+                </div>
+
+
+                <div class="library-capacity-row">
+
+                    <span>
+                        Occupied
+                    </span>
+
+                    <strong class="occupied-value">
+                        274
+                    </strong>
+
+                </div>
+
+
+                <div class="library-capacity-row">
+
+                    <span>
+                        Available
+                    </span>
+
+                    <strong class="available-value">
+                        26
+                    </strong>
+
+                </div>
+
+
+                <div class="library-capacity-row predicted-row">
+
+                    <span>
+                        Predicted in 30 min
+                    </span>
+
+                    <strong>
+                        294
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="library-divider"></div>
+
+
+            <div class="library-ai-box">
+
+                <div class="library-ai-title">
+                    🤖 AI PREDICTED
+                </div>
+
+
+                <div class="library-warning">
+
+                    <span class="library-warning-icon">
+                        ⚠️
+                    </span>
+
+                    <p>
+                        Library expected to reach
+                        <strong>98% capacity</strong>
+                        within 30 minutes.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- CANTEEN -->
+
+        <div class="parking-prediction-card canteen-prediction-card">
+
+            <div class="parking-prediction-top">
+
+                <div class="parking-heading">
+
+                    <div class="parking-icon">
+                        🍴
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Canteen Crowd Prediction
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="canteen-subtitle">
+                Predict the lunch rush:
+            </div>
+
+
+            <div class="canteen-time-list">
+
+                <div class="canteen-time-row">
+
+                    <span>
+                        11:30 AM
+                    </span>
+
+                    <strong>
+                        42 people
+                    </strong>
+
+                </div>
+
+
+                <div class="canteen-time-row">
+
+                    <span>
+                        12:00 PM
+                    </span>
+
+                    <strong>
+                        116 people
+                    </strong>
+
+                </div>
+
+
+                <div class="canteen-time-row warning-row">
+
+                    <span>
+                        12:30 PM
+                    </span>
+
+                    <strong>
+                        238 people
+                    </strong>
+
+                    <span class="canteen-warning">
+                        ⚠️
+                    </span>
+
+                </div>
+
+
+                <div class="canteen-time-row">
+
+                    <span>
+                        1:00 PM
+                    </span>
+
+                    <strong>
+                        281 people
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="canteen-ai-box">
+
+                <div class="canteen-ai-title">
+                    🤖 AI PREDICTED
+                </div>
+
+                <div class="canteen-ai-message">
+
+                    Peak Crowd expected between
+                    <strong>12:20 PM</strong>
+                    and
+                    <strong>1:05 PM</strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     ML PREDICTION
+========================================================= -->
+
+<section class="dashboard-section"
+         id="prediction">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>
+                🤖 ML Prediction
+            </h2>
+
+            <p>
+                AI-based campus resource prediction
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="prediction-card">
+
+        <div class="prediction-icon">
+            🤖
+        </div>
+
+        <div>
+
+            <span class="prediction-label">
+                NEXT HOUR ELECTRICITY PREDICTION
+            </span>
+
+            <h2 id="predictionValue">
+                Calculating...
+            </h2>
+
+            <p>
+                Based on historical campus consumption data.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     ANOMALY
+========================================================= -->
+
+<section class="dashboard-section"
+         id="anomaly">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>
+                🚨 Anomaly Detection
+            </h2>
+
+            <p>
+                Machine learning based detection of unusual campus usage
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="anomaly-card">
+
+        <div>
+
+            <div class="anomaly-number"
+                 id="anomalyCount">
+                0
+            </div>
+
+            <div class="anomaly-label">
+                Detected Anomalies
+            </div>
+
+        </div>
+
+
+        <div class="anomaly-message">
+
+            <h3>
+                🔍 Analyzing Campus Data
+            </h3>
+
+            <p id="anomalyMessage">
+                Anomaly detection is processing historical data.
+            </p>
+
+            <div id="anomalyList"></div>
+
+        </div>
+
+
+        <div class="anomaly-icon">
+            🔍
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     ALERTS
+========================================================= -->
+
+<section class="dashboard-section"
+         id="alerts">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>
+                ⚠️ Campus Alerts
+            </h2>
+
+            <p>
+                System detected conditions requiring attention
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="alert-grid"
+         id="alertsContainer">
+
+        <div class="campus-alert normal-alert">
+
+            <div class="alert-icon">
+                🔄
+            </div>
+
+            <div>
+
+                <strong>
+                    Loading Alerts
+                </strong>
+
+                <p>
+                    Checking current campus conditions...
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     RECOMMENDATIONS
+========================================================= -->
+
+<section class="dashboard-section"
+         id="recommendations">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>
+                💡 Smart Recommendations
+            </h2>
+
+            <p>
+                Automated recommendations based on campus data
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="recommendation-list"
+         id="recommendationsContainer">
+
+        <div class="recommendation-item">
+
+            <div class="recommendation-icon">
+                💡
+            </div>
+
+            <div>
+
+                <h4>
+                    Generating Recommendations
+                </h4>
+
+                <p>
+                    Analyzing campus resources...
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     DECISION SUPPORT
+========================================================= -->
+
+<section class="dashboard-section"
+         id="decision">
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>
+                🎯 Decision Support
+            </h2>
+
+            <p>
+                Data-driven support for campus administrators
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="decision-card">
+
+        <div class="priority-row">
+
+            <span class="priority-label">
+                Current Priority
+            </span>
+
+            <span class="priority-badge"
+                  id="decisionPriority">
+                --
+            </span>
+
+        </div>
+
+
+        <h3 class="decision-title">
+            🎯 RECOMMENDED ADMINISTRATIVE ACTIONS
+        </h3>
+
+
+        <ul class="decision-list"
+            id="decisionList">
+
+            <li>
+                Analyzing current campus conditions...
+            </li>
+
+        </ul>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    Digital Twin Campus © 2026 |
+    Minor Project
+
+</footer>
+
+
+</main>
+
+</div>
+
+
+
+<!-- =========================================================
+     BUILDING MODAL
+========================================================= -->
+
+<div class="building-modal"
+     id="buildingModal">
+
+    <div class="modal-box">
+
+        <button class="close-modal"
+                onclick="closeBuilding()">
+
+            ×
+
+        </button>
+
+        <div id="modalContent"></div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     MAP ZOOM JAVASCRIPT
+========================================================= -->
+
+<script>
+
+let campusMapScale = 1;
+
+
+function applyCampusMapTransform() {
+
+    const map =
+        document.getElementById("campusMapCanvas");
+
+    if (!map) return;
+
+    map.style.transform =
+        `translate(-50%, -50%) scale(${campusMapScale})`;
+
+}
+
+
+function zoomCampusMap(amount) {
+
+    const map =
+        document.getElementById("campusMapCanvas");
+
+    if (!map) return;
+
+    campusMapScale *= amount;
+
+    campusMapScale =
+        Math.max(
+            0.65,
+            Math.min(
+                campusMapScale,
+                2.2
+            )
+        );
+
+    applyCampusMapTransform();
+
+}
+
+
+function resetCampusMap() {
+
+    campusMapScale = 1;
+
+    applyCampusMapTransform();
+
+}
+
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "+" ||
+            event.key === "="
+        ) {
+
+            zoomCampusMap(1.15);
+
+        }
+
+
+        if (event.key === "-") {
+
+            zoomCampusMap(0.85);
+
+        }
+
+
+        if (event.key === "0") {
+
+            resetCampusMap();
+
+        }
+
+    }
+);
+
+
+window.addEventListener(
+    "load",
+    function() {
+
+        campusMapScale = 1;
+
+        applyCampusMapTransform();
+
+    }
+);
+
+</script>
+
+
+
+<!-- =========================================================
+     AI CAMPUS ASSISTANT JAVASCRIPT
+========================================================= -->
+
+<script>
+
+function handleAIEnter(event) {
+
+    if (event.key === "Enter") {
+
+        sendCampusAI();
+
+    }
+
+}
+
+
+function sendCampusAI() {
+
+    const input =
+        document.getElementById("aiQuestionInput");
+
+    if (!input) return;
+
+    const question =
+        input.value.trim();
+
+    if (!question) return;
+
+    askCampusAI(question);
+
+    input.value = "";
+
+}
+
+
+function askCampusAI(question) {
+
+    const chat =
+        document.getElementById("aiChatMessages");
+
+    if (!chat) return;
+
+
+    /* USER MESSAGE */
+
+    const userMessage =
+        document.createElement("div");
+
+    userMessage.className =
+        "ai-message ai-message-user";
+
+    userMessage.innerHTML = `
+
+        <div class="ai-message-content">
+
+            <strong>You</strong>
+
+            <p>${question}</p>
+
+        </div>
+
+    `;
+
+    chat.appendChild(userMessage);
+
+
+    /* AI THINKING */
+
+    const thinking =
+        document.createElement("div");
+
+    thinking.className =
+        "ai-message ai-message-bot";
+
+    thinking.innerHTML = `
+
+        <div class="ai-message-avatar">
+            🤖
+        </div>
+
+        <div class="ai-message-content">
+
+            <strong>Campus AI</strong>
+
+            <p class="ai-thinking">
+                Analyzing Digital Twin data...
+            </p>
+
+        </div>
+
+    `;
+
+    chat.appendChild(thinking);
+
+
+    chat.scrollTop =
+        chat.scrollHeight;
+
+
+    /* SIMULATED AI RESPONSE */
+
+    setTimeout(function () {
+
+        const response =
+            generateCampusAIResponse(question);
+
+        thinking.querySelector("p").innerHTML =
+            response;
+
+        chat.scrollTop =
+            chat.scrollHeight;
+
+    }, 700);
+
+}
+
+
+function generateCampusAIResponse(question) {
+
+    const q = question.toLowerCase().trim();
+
+
+    /* =====================================================
+       1. MOST CROWDED BUILDING
+       Example:
+       "Which building will be most crowded at 1 PM?"
+    ===================================================== */
+
+    if (
+        q.includes("most crowded") ||
+        q.includes("which building") && q.includes("crowded") ||
+        q.includes("crowded at") ||
+        q.includes("crowded at 1 pm")
+    ) {
+
+        return `
+            <p>
+                Based on the current Digital Twin simulation,
+                <strong>Library</strong> is expected to be the most
+                crowded facility around <strong>1 PM</strong>.
+            </p>
+
+            <p>
+                📊 Predicted Occupancy: <strong>92%</strong><br>
+                👥 Expected Users: <strong>276 / 300</strong>
+            </p>
+
+            <p>
+                ⚠️ The system recommends monitoring library capacity
+                during the peak period.
+            </p>
+        `;
+    }
+
+
+    /* =====================================================
+       2. CLASSROOM / 100 STUDENTS
+       Example:
+       "Where should I conduct a class for 100 students?"
+    ===================================================== */
+
+    if (
+        q.includes("100 students") ||
+        q.includes("conduct a class") ||
+        q.includes("where should i conduct") ||
+        q.includes("class for")
+    ) {
+
+        return `
+            <p>
+                For a class of <strong>100 students</strong>, the
+                <strong>Main Block</strong> is currently the better option.
+            </p>
+
+            <p>
+                🏫 Current Occupancy: <strong>72%</strong><br>
+                👥 Available Capacity: <strong>Suitable</strong>
+            </p>
+
+            <p>
+                💡 Recommendation: Avoid the Library and Computer Lab
+                during peak hours.
+            </p>
+        `;
+    }
+
+
+    /* =====================================================
+       3. ELECTRICITY
+    ===================================================== */
+
+    if (
+        q.includes("electricity") ||
+        q.includes("power") ||
+        q.includes("energy")
+    ) {
+
+        return `
+            <p>
+                ⚡ The current Digital Twin data indicates that the
+                <strong>Computer Lab</strong> is one of the highest
+                energy-consuming areas.
+            </p>
+
+            <p>
+                Today's simulated campus consumption:
+                <strong>456 kWh</strong>
+            </p>
+
+            <p>
+                🤖 Expected Peak:
+                <strong>2 PM - 4 PM</strong>
+            </p>
+        `;
+    }
+
+
+    /* =====================================================
+       4. PARKING
+    ===================================================== */
+
+    if (
+        q.includes("parking") ||
+        q.includes("car") ||
+        q.includes("parking be full")
+    ) {
+
+        return `
+            <p>
+                🚗 Parking is currently operating at
+                <strong>92% occupancy</strong>.
+            </p>
+
+            <p>
+                The Digital Twin predicts that parking demand may
+                become <strong>HIGH</strong> within the next 30 minutes.
+            </p>
+
+            <p>
+                💡 Recommendation: Encourage alternate parking areas
+                or controlled entry during peak periods.
+            </p>
+        `;
+    }
+
+
+    /* =====================================================
+       5. FACILITY NEEDING ATTENTION
+    ===================================================== */
+
+    if (
+        q.includes("attention") ||
+        q.includes("problem") ||
+        q.includes("immediate") ||
+        q.includes("alert")
+    ) {
+
+        return `
+            <p>
+                ⚠️ The following areas currently require attention:
+            </p>
+
+            <p>
+                🔴 <strong>Parking</strong> — 92% occupancy<br>
+                🟠 <strong>Library</strong> — approaching capacity<br>
+                🟠 <strong>Wi-Fi</strong> — Library load at 89%
+            </p>
+
+            <p>
+                The system recommends monitoring these areas
+                during peak campus hours.
+            </p>
+        `;
+    }
+
+
+    /* =====================================================
+       6. WIFI
+    ===================================================== */
+
+    if (
+        q.includes("wi-fi") ||
+        q.includes("wifi") ||
+        q.includes("network")
+    ) {
+
+        return `
+            <p>
+                📶 The <strong>Library</strong> currently has the
+                highest Wi-Fi load.
+            </p>
+
+            <p>
+                Current Wi-Fi Load: <strong>89%</strong><br>
+                🤖 Predicted Next 30 Minutes: <strong>93%</strong>
+            </p>
+
+            <p>
+                ⚠️ Risk Level: <strong>HIGH</strong>
+            </p>
+        `;
+    }
+
+
+    /* =====================================================
+       7. WATER
+    ===================================================== */
+
+    if (
+        q.includes("water") ||
+        q.includes("water usage")
+    ) {
+
+        return `
+            <p>
+                💧 Current simulated campus water usage is
+                <strong>510 L</strong>.
+            </p>
+
+            <p>
+                Expected peak:
+                <strong>12:00 PM - 1:30 PM</strong>
+            </p>
+
+            <p>
+                💡 Recommendation: Monitor water consumption
+                during lunch hours.
+            </p>
+        `;
+    }
+
+
+    /* =====================================================
+       8. DEFAULT RESPONSE
+    ===================================================== */
+
+    return `
+        <p>
+            I can analyze your <strong>Digital Twin Campus</strong>
+            data and help with campus decisions.
+        </p>
+
+        <p>
+            Try asking:
+        </p>
+
+        <p>
+            🏫 Which building will be most crowded at 1 PM?<br>
+            👨‍🏫 Where should I conduct a class for 100 students?<br>
+            ⚡ Which area has the highest electricity consumption?<br>
+            🚗 Will parking be full soon?<br>
+            ⚠️ Which facility needs immediate attention?
+        </p>
+    `;
+}
+</script>
+
+
+
+<!-- =========================================================
+     DASHBOARD JAVASCRIPT
+========================================================= -->
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+
+</body>
+
+</html>
